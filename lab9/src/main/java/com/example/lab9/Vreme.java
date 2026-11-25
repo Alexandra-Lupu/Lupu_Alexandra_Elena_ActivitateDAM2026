@@ -28,7 +28,7 @@ import java.util.concurrent.Executors;
 public class Vreme extends AppCompatActivity {
 
     //cheia, o sterg inainte de push
-    private static final String API_KEY = "";
+    private static final String API_KEY = " ";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
