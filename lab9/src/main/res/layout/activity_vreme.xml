@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Vreme">
+
+    <EditText
+        android:id="@+id/id_et_scrie_oras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="text"
+        android:text="Scrie numele orasului" />
+
+    <Button
+        android:id="@+id/id_btn_cauta_oras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cauta oras" />
+
+    <TextView
+        android:id="@+id/tv_afiseaza_oras"
+        android:layout_width="match_parent"
+        android:layout_height="88dp"
+        android:text="TextView" />
+</LinearLayout>
