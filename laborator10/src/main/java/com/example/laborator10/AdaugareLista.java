@@ -1,0 +1,79 @@
+package com.example.laborator10;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.List;
+
+public class AdaugareLista extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_adaugare_lista);
+
+        // lista cutoate lacatele pt c2
+        List<Lacat> lacate = MainActivity.database.lacatDao().getAll();
+
+        // c2- afisez lista
+        ListView listView = findViewById(R.id.lacate_LV);
+        ArrayAdapter<Lacat> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, lacate);
+        listView.setAdapter(adapter);
+
+        // c3- cautare dupa marca
+        EditText cautaEt = findViewById(R.id.cauta_ET);
+        Button cautaBtn = findViewById(R.id.cauta_BTN);
+
+        cautaBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String marca = cautaEt.getText().toString();
+                //cauta marca
+                List<Lacat> gasite = MainActivity.database.lacatDao().getByMarca(marca);
+
+                // afisare in acelasi lv pt lacatele gasite
+                ArrayAdapter<Lacat> adapterGasite = new ArrayAdapter<>(AdaugareLista.this,
+                        android.R.layout.simple_list_item_1, gasite);
+                listView.setAdapter(adapterGasite);
+            }
+        });
+
+        // c4 -dupa criteriu-  longclick si sterg
+        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                // lacatul pe care s-a apasat
+                Lacat lacat = (Lacat) parent.getItemAtPosition(position);
+                MainActivity.database.lacatDao().delete(lacat);
+
+                // reincarc lista
+                List<Lacat> ramase = MainActivity.database.lacatDao().getAll();
+                listView.setAdapter(new ArrayAdapter<>(AdaugareLista.this,
+                        android.R.layout.simple_list_item_1, ramase));
+
+                Toast.makeText(AdaugareLista.this, "Lacat sters", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}
