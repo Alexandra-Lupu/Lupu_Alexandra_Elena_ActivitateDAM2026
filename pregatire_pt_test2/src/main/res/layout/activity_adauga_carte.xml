@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".AdaugaCarte">
+
+    <TextView
+        android:id="@+id/id_tv_nume_carte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Denumire carte" />
+
+    <EditText
+        android:id="@+id/id_et_denumire_carte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Titlu"
+        android:inputType="text" />
+
+    <TextView
+        android:id="@+id/id_tv_pagini"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pagini" />
+
+    <Spinner
+        android:id="@+id/id_sp_pagini"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/pagini" />
+
+    <TextView
+        android:id="@+id/id_tv_disponibilitate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Disponibilitate" />
+
+    <CheckBox
+        android:id="@+id/id_cb_disponibilitate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cartea este disponibila?" />
+
+    <TextView
+        android:id="@+id/tv_id_gen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gen" />
+
+    <RadioGroup
+        android:id="@+id/id_rg_gen"
+        android:layout_width="match_parent"
+        android:layout_height="104dp">
+
+        <RadioButton
+            android:id="@+id/id_rb_psihologic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Psihologic" />
+
+        <RadioButton
+            android:id="@+id/id_rb_crima"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:text="Crima" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/id_btn_salvare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salvare" />
+</LinearLayout>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">pregatire_pt_test2</string>
+    <string name="cartea_a_fost_salvata">Cartea a fost salvata</string>
+    <string-array name="pagini">
+        <item>50</item>
+        <item>60</item>
+        <item>80</item>
+    </string-array>
+</resources>
