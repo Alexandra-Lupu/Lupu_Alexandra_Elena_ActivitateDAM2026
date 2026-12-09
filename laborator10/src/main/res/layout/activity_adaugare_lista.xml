@@ -10,7 +10,7 @@
     <ListView
         android:id="@+id/lacate_LV"
         android:layout_width="match_parent"
-        android:layout_height="337dp" />
+        android:layout_height="299dp" />
 
     <EditText
         android:id="@+id/cauta_ET"

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".SetariActivity">
+
+    <!-- dimensiunea textului (numar, ex. 20) -->
+    <EditText
+        android:id="@+id/dimensiune_ET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Dimensiune text "
+        android:inputType="number" />
+
+    <!-- culoarea textului: se alege una singura -->
+    <RadioGroup
+        android:id="@+id/culoare_RG"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/negru_RB"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="Negru" />
+
+        <RadioButton
+            android:id="@+id/rosu_RB"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rosu" />
+
+        <RadioButton
+            android:id="@+id/albastru_RB"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Albastru" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/salveazaSetari_BTN"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salveaza setarile" />
+</LinearLayout>

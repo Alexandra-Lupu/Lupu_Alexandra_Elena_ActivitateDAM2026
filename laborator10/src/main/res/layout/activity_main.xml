@@ -19,4 +19,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Afiseaza lacatele" />
+
+    <Button
+        android:id="@+id/id_btn_favorite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Afiseaza favoritele" />
+
+    <Button
+        android:id="@+id/id_btn_setari"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Setari" />
 </LinearLayout>

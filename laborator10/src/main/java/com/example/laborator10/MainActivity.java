@@ -45,6 +45,22 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        // Lab11 favorite
+        Button favoriteBtn = findViewById(R.id.id_btn_favorite);
+        favoriteBtn.setOnClickListener(v-> {
+                Intent intent = new Intent(MainActivity.this, FavoriteActivity.class);
+                startActivity(intent);
+        });
+
+        //  setari
+        Button setariBtn = findViewById(R.id.id_btn_setari);
+        setariBtn.setOnClickListener(v->{
+                Intent intent = new Intent(MainActivity.this, SetariActivity.class);
+                startActivity(intent);
+
+        });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

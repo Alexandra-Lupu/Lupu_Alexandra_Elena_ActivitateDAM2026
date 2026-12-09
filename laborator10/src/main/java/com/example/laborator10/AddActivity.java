@@ -12,6 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 public class AddActivity extends AppCompatActivity {
 
     @Override
@@ -41,6 +45,23 @@ public class AddActivity extends AppCompatActivity {
 
                 // C1- il salvez in bd
                 MainActivity.database.lacatDao().insert(lacat);
+
+
+
+                // Lab11
+                // salvam lacatul si in fisier
+                try {
+                    FileOutputStream fos;
+                    fos = openFileOutput("lacate", MODE_APPEND);
+                    fos.write((lacat.toString() + "\n").getBytes());
+                    fos.close();
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+
 
                 Toast.makeText(AddActivity.this, "Lacat salvat in baza de date", Toast.LENGTH_SHORT).show();
                 finish();   //ma intorc in main

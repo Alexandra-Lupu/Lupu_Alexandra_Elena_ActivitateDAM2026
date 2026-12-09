@@ -1,5 +1,6 @@
 package com.example.laborator10;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -58,14 +59,27 @@ public class AdaugareLista extends AppCompatActivity {
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 // lacatul pe care s-a apasat
                 Lacat lacat = (Lacat) parent.getItemAtPosition(position);
-                MainActivity.database.lacatDao().delete(lacat);
 
-                // reincarc lista
-                List<Lacat> ramase = MainActivity.database.lacatDao().getAll();
-                listView.setAdapter(new ArrayAdapter<>(AdaugareLista.this,
-                        android.R.layout.simple_list_item_1, ramase));
+//                MainActivity.database.lacatDao().delete(lacat);
+//                // reincarc lista
+//                List<Lacat> ramase = MainActivity.database.lacatDao().getAll();
+//                listView.setAdapter(new ArrayAdapter<>(AdaugareLista.this,
+//                        android.R.layout.simple_list_item_1, ramase));
+//                Toast.makeText(AdaugareLista.this, "Lacat sters", Toast.LENGTH_SHORT).show();
 
-                Toast.makeText(AdaugareLista.this, "Lacat sters", Toast.LENGTH_SHORT).show();
+
+                // Lab11
+                // deschid fisierul de preferinte
+                SharedPreferences sp;
+                sp = getSharedPreferences("favorite", MODE_PRIVATE);
+
+                // scriem lacatul in fav
+                SharedPreferences.Editor editor = sp.edit();
+                //mai multe lacate
+                editor.putString("fav_" + lacat.getId(), lacat.toString());
+                editor.commit();   // oblig
+
+                Toast.makeText(AdaugareLista.this, "Adaugat la favorite", Toast.LENGTH_SHORT).show();
                 return true;
             }
         });
