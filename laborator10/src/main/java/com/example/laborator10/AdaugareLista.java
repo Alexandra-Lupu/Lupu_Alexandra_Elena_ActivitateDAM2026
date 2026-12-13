@@ -1,13 +1,16 @@
 package com.example.laborator10;
 
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -31,8 +34,24 @@ public class AdaugareLista extends AppCompatActivity {
 
         // c2- afisez lista
         ListView listView = findViewById(R.id.lacate_LV);
-        ArrayAdapter<Lacat> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, lacate);
+//        ArrayAdapter<Lacat> adapter = new ArrayAdapter<>(this,
+//                android.R.layout.simple_list_item_1, lacate);
+
+        // citim setarile (daca nu exista: marime 16, negru)
+        SharedPreferences setari = getSharedPreferences("setari", MODE_PRIVATE);
+        int dimensiune = setari.getInt("dimensiune", 16);
+        int culoare = setari.getInt("culoare", Color.BLACK);
+
+        ArrayAdapter<Lacat> adapter = new ArrayAdapter<Lacat>(this,
+                android.R.layout.simple_list_item_1, lacate) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getView(position, convertView, parent);
+                tv.setTextSize(dimensiune);
+                tv.setTextColor(culoare);
+                return tv;
+            }
+        };
         listView.setAdapter(adapter);
 
         // c3- cautare dupa marca
@@ -83,6 +102,7 @@ public class AdaugareLista extends AppCompatActivity {
                 return true;
             }
         });
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

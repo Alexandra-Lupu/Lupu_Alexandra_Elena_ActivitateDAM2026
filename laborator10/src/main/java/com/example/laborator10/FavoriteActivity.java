@@ -1,9 +1,13 @@
 package com.example.laborator10;
 
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -39,8 +43,24 @@ public class FavoriteActivity extends AppCompatActivity {
 
         // afisare in listview
         ListView listView = findViewById(R.id.id_lv_favorite);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, favorite);
+//        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+//                android.R.layout.simple_list_item_1, favorite);
+
+        // citim setarile (daca nu exista: marime 16, negru)
+        SharedPreferences setari = getSharedPreferences("setari", MODE_PRIVATE);
+        int dimensiune = setari.getInt("dimensiune", 16);
+        int culoare = setari.getInt("culoare", Color.BLACK);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_1, favorite) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView tv = (TextView) super.getView(position, convertView, parent);
+                tv.setTextSize(dimensiune);
+                tv.setTextColor(culoare);
+                return tv;
+            }
+        };
         listView.setAdapter(adapter);
 
 
