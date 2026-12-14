@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".AdaugareTableta">
+
+    <TextView
+        android:id="@+id/tv_model"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Model" />
+
+    <Spinner
+        android:id="@+id/sp_model"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/modele" />
+
+    <TextView
+        android:id="@+id/tv_rezApa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rezistent Apa" />
+
+    <CheckBox
+        android:id="@+id/cb_rezapa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:checked="true"
+        android:text="Este rezistenta la apa?" />
+
+    <TextView
+        android:id="@+id/tv_culoare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Culoare" />
+
+    <EditText
+        android:id="@+id/et_culoare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Albastru"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/btn_salvare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salvare tableta" />
+</LinearLayout>

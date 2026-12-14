@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">pregatire_pt_test_2_1</string>
+    <string-array name="modele">
+        <item>Samsung</item>
+        <item>Lenovo</item>
+    </string-array>
+</resources>
