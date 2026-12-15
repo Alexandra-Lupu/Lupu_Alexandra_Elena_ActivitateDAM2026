@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".AddRestaurant">
+
+    <EditText
+        android:id="@+id/et_nume"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Nume restaurant"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/et_pretMediu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Pret mediu"
+        android:inputType="number|numberDecimal" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tip bucatarie" />
+
+    <Spinner
+        android:id="@+id/sp_tipBucatarie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/bucatarii" />
+
+    <RadioGroup
+        android:id="@+id/rg_nrLocuri"
+        android:layout_width="match_parent"
+        android:layout_height="124dp">
+
+        <RadioButton
+            android:id="@+id/rb_20"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="20" />
+
+        <RadioButton
+            android:id="@+id/rb_35"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="35" />
+    </RadioGroup>
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nota" />
+
+    <RatingBar
+        android:id="@+id/rb_nota"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="1" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Se fac livrari?" />
+
+    <Switch
+        android:id="@+id/sw_livrare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:checked="true"
+        android:text="Da" />
+
+    <TextView
+        android:id="@+id/tv_parcare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Exista parcare la restaurant>" />
+
+    <CheckBox
+        android:id="@+id/cb_parcare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:checked="true"
+        android:text="Da" />
+
+    <Button
+        android:id="@+id/btn_salveaza"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salveaza" />
+</LinearLayout>

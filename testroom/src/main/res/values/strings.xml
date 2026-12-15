@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">TestRoom</string>
+    <string name="restaurantul_a_fost_adaugat">Restaurantul a fost adaugat</string>
+    <string-array name="bucatarii">
+        <item>Bucatarie 1</item>
+        <item>Bucatarie 2</item>
+    </string-array>
+</resources>
